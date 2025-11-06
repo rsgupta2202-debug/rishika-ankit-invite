@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishika & Ankit Wedding Invitation</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffcccc,#b30000);
+    background-attachment:fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#4b0000;
+}
+
+.invitation-card{
+    display:none;
+    background:rgba(255,248,220,0.95);
+    border-radius:30px;
+    padding:50px 30px;
+    max-width:650px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    animation:fadeInUp 1s ease-in-out;
+}
+@keyframes fadeInUp{
+    from{opacity:0;transform:translateY(40px);} 
+    to{opacity:1;transform:translateY(0);} 
+}
+
+.ganesha{
+    font-family:'Great Vibes',cursive;
+    font-size:38px;
+    color:#d40000;
+    text-shadow:2px 2px 5px rgba(255,255,255,0.6);
+    margin-bottom:15px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:56px;
+    color:#b8860b;
+    margin-bottom:8px;
+    text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+}
+
+h2{font-size:20px;margin:6px 0;}
+.parents{font-style:italic;font-size:18px;color:#800000;margin:3px 0;}
+p{margin:10px 0;font-size:17px;}
+.details{margin-top:18px;}
+
+.button{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 30px;
+    background:linear-gradient(45deg,#ffcc00,#ff9900);
+    color:#4b0000;
+    font-weight:bold;
+    border-radius:50px;
+    text-decoration:none;
+    transition:transform 0.25s,box-shadow 0.25s;
+    font-size:16px;
+    cursor:pointer;
+}
+.button:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(255,204,0,0.45);
+}
+
+.countdown{margin-top:16px;font-size:18px;color:#800000;font-weight:bold;}
+
+.confetti-piece{
+    position:fixed;
+    width:10px;height:10px;
+    opacity:0.95;
+    top:-10px;
+    pointer-events:none;
+    z-index:9999;
+    border-radius:2px;
+}
+
+@media(max-width:520px){
+    .invitation-card{padding:30px 18px;}
+    h1{font-size:40px}
+}
+</style>
+</head>
+
+<body onload="initInvitation()">
+
+<div class="invitation-card" id="card">
+    <div class="ganesha">|| श्री गणेशाय नमः ||</div>
+    <div id="greeting" style="font-size:18px;color:#6b0000;margin-bottom:6px;"></div>
+
+    <h1>Rishika & Ankit</h1>
+    <h2>Bride: Rishika Raj</h2>
+    <div class="parents">D/O Mr. Shiv Chandra Sah &amp; Mrs. Reena Devi</div>
+    <h2>Groom: Ankit Raj</h2>
+    <div class="parents">S/O Late Arun Kumar Shaw &amp; Mrs. Sangita Shaw</div>
+
+    <div class="details">
+        <p id="inviteText">We joyfully invite you to celebrate our wedding.</p>
+        <p><strong>Mehndi:</strong> 28/11/2025 (Friday)</p>
+        <p><strong>Matkor:</strong> 29/11/2025 (Saturday)</p>
+        <p><strong>Wedding:</strong> 30/11/2025 (Sunday)</p>
+        <p><strong>Venue:</strong> Village-Abirpur, Post-Hansikewal, District-Vaishali</p>
+        <p><strong>Contact:</strong> 9835878774, 7257885311</p>
+    </div>
+
+    <div class="button" id="whatsappBtn" onclick="whatsappInvite()">Send RSVP via WhatsApp</div>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<audio id="weddingMusic" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const organizerPhone='919835878774';
+const weddingDateString='2025-11-30T00:00:00';
+let visitorName='Guest';
+const music=document.getElementById('weddingMusic');
+music.volume=0.25;
+
+function initInvitation(){
+    askVisitorName();
+}
+
+function askVisitorName(){
+    let name="";
+    while(true){
+        name=prompt("कृपया अपना नाम लिखें (e.g. Rajesh):");
+        if(name===null){
+            alert("नाम देना आवश्यक है!");
+            continue;
+        }
+        name=name.trim();
+        if(name==="" || /[0-9]/.test(name)){
+            alert("कृपया केवल अक्षर (letters) में नाम लिखें, संख्या नहीं।");
+            continue;
+        }
+        break;
+    }
+    visitorName=name;
+    showCard();
+}
+
+function showCard(){
+    document.getElementById('card').style.display='block';
+    document.getElementById('greeting').textContent=`प्रिय ${visitorName},`;
+    document.getElementById('inviteText').textContent=`प्रिय ${visitorName}, हम आपको हमारे विवाह समारोह में सादर आमंत्रित करते हैं।`;
+    startCountdown();
+}
+
+function whatsappInvite(){
+    const message=`नमस्ते, मेरा नाम ${visitorName} है और मैं आपकी शादी के लिए RSVP भेज रहा हूँ।`;
+    const text=encodeURIComponent(message);
+    window.open(`https://wa.me/${organizerPhone}?text=${text}`,'_blank');
+    confettiBurst();
+}
+
+function startCountdown(){
+    const weddingDate=new Date(weddingDateString).getTime();
+    const countdownEl=document.getElementById('countdown');
+    function update(){
+        const now=new Date().getTime();
+        const distance=weddingDate-now;
+        if(distance<=0){
+            countdownEl.innerHTML='🎉 विवाह का शुभ दिवस! 🎉';
+            return;
+        }
+        const days=Math.floor(distance/(1000*60*60*24));
+        const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+        const seconds=Math.floor((distance%(1000*60))/1000);
+        countdownEl.innerHTML=`Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    update();
+    setInterval(update,1000);
+}
+
+function confettiBurst(){
+    const pieces=120;
+    for(let i=0;i<pieces;i++){
+        const confetti=document.createElement('div');
+        confetti.className='confetti-piece';
+        confetti.style.left=(Math.random()*100)+'vw';
+        confetti.style.width=(6+Math.random()*8)+'px';
+        confetti.style.height=confetti.style.width;
+        confetti.style.backgroundColor=`hsl(${Math.floor(Math.random()*360)},70%,55%)`;
+        confetti.style.top='-20px';
+        document.body.appendChild(confetti);
+        const duration=2000+Math.random()*2600;
+        const delay=Math.random()*200;
+        confetti.animate([
+            {transform:`translateY(0) rotate(${Math.random()*360}deg)`,opacity:1},
+            {transform:`translateY(${window.innerHeight+60}px) rotate(${Math.random()*720}deg)`,opacity:0.9}
+        ],{duration:duration,delay:delay,easing:'cubic-bezier(.2,.6,.2,1)'});
+        setTimeout(()=>{try{confetti.remove();}catch(e){}},duration+delay+50);
+    }
+}
+</script>
+</body>
+</html>
